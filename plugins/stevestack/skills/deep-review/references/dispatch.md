@@ -43,8 +43,11 @@ skill's working directory.
 ## Parallel mode
 
 Launch **all enabled specialist sub-agents in a single message** so
-they run concurrently, using the Agent tool with
-`run_in_background: true`.
+they run concurrently, using the host's sub-agent tool (for example
+Claude Code's Agent tool with `run_in_background: true`, Codex's
+`spawn_agent`, or T3 Code's `delegate_task`). Invoking the skill
+authorizes these launches, even where the host tells child tasks not
+to spawn agents.
 
 Each sub-agent gets:
 - The prompt: "You are a {specialist}. Read
@@ -67,6 +70,16 @@ this file.
 Use `subagent_type: "general-purpose"`. Do NOT set the `model`
 parameter, except for the security specialist (see
 [Security specialist model](#security-specialist-model)).
+
+## No sub-agent tool
+
+If the host has no tool that launches a sub-agent, run the
+specialists inline as in [serial mode](#serial-mode---serial) and
+review each reproducer claim inline too. Do not fall back silently:
+open the verdict with a line saying the panel ran inline because no
+sub-agent tool was available, and never present an inline review as
+the full parallel panel. A host rule against spawning is not a missing
+tool; see the authorization note in [SKILL.md](../SKILL.md).
 
 ## Security specialist model
 
